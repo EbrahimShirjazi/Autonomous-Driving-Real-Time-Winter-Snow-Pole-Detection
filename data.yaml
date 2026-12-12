@@ -1,0 +1,5 @@
+train: /cluster/home/ebrahish/poles_project/version2/iphone_dataset/train/images
+val: /cluster/home/ebrahish/poles_project/version2/iphone_dataset/valid/images
+test: /cluster/home/ebrahish/poles_project/version2/iphone_dataset/test/images
+nc: 1
+names: ['pole']

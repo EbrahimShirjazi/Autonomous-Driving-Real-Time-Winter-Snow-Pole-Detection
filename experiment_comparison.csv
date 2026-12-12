@@ -1,0 +1,13 @@
+version,dataset,model,best_epoch,mAP50-95,mAP50,precision,recall,source
+rtdetr_iphone,iPhone,RT-DETR,150.0,0.86084,0.9933,0.98472,0.97633,version2\runs\rtdetr_iphone\results.csv
+rtdetr_iphone,iPhone,RT-DETR,50.0,0.83773,0.98627,0.94344,0.98182,version3\runs\rtdetr_iphone\results.csv
+rtdetr_combined,unknown,RT-DETR,69.0,0.79463,0.988,0.95185,0.9684,version1\rtdetr_combined\results.csv
+yolo_iphone,iPhone,YOLO,148.0,0.79459,0.98823,0.95584,0.98485,version3\runs\yolo_iphone\results.csv
+yolo_iphone2,iPhone,YOLO,175.0,0.78579,0.97818,0.95759,0.94848,version4\runs\yolo_iphone2\results.csv
+yolo_iphone,iPhone,YOLO,88.0,0.77494,0.98132,0.96723,0.96061,version2\runs\yolo_iphone\results.csv
+rtdetr_v1,V1,RT-DETR,138.0,0.7414,0.99304,0.96276,0.99115,version2\runs\rtdetr_v1\results.csv
+yolo_combined,unknown,YOLO,128.0,0.72719,0.96972,0.94605,0.95005,version1\yolo_combined\results.csv
+rtdetr_v1,V1,RT-DETR,96.0,0.70692,0.98643,0.95063,0.9469,version3\runs\rtdetr_v1\results.csv
+yolo_v1,V1,YOLO,127.0,0.51366,0.89788,0.84321,0.85666,version3\runs\yolo_v1\results.csv
+yolo_v1,V1,YOLO,55.0,0.49795,0.8808,0.84586,0.88496,version2\runs\yolo_v1\results.csv
+yolo_v12,unknown,YOLO,146.0,0.4524,0.79697,0.69603,0.77002,version4\runs\yolo_v12\results.csv
