@@ -152,25 +152,27 @@ Analyzing prediction distributions across the held-out test splits (`138` iPhone
 ## Repository Structure
 
 ```text
-poles_project/
-├── README.md                                  # Project overview, benchmark results & reproduction guide
+Autonomous-Driving-Real-Time-Winter-Snow-Pole-Detection/
+├── README.md                                  # Project overview, benchmark results & methodology
+├── experiment_comparison.csv                  # Full 12-run benchmark summary
 ├── assets/
 │   └── figures/                               # Aggregate evaluation & EDA plots (01–06)
-├── prepare_data.py                            # Stage 1 combined dataset builder
-├── prepare_iphone.py                          # Stage 2 camera-specific dataset split builder
-├── eda.py                                     # Bounding-box geometry & split statistics
-├── visualize.py                               # Bounding-box visual inspection utility
-├── train_*.sh                                 # NTNU IDUN Slurm training scripts
-├── predict_v2_*.py                            # Best-pipeline test inference & submission packaging
-├── predict_*.py                               # Stage 1/3/4 test inference scripts
-├── find_best_snow_pole_version_v2.py          # Cross-experiment metrics aggregator
-├── plot_version2.py                           # Validation mAP curve plotter
-├── Snow_Pole_Detection_Portfolio_Analysis_fixed.ipynb
-├── experiment_comparison.csv                  # Full 12-run benchmark summary
-├── version1/                                  # Stage 1: Pooled-dataset experiments
-├── version2/                                  # Stage 2: Winning domain-specialized runs & configs
-├── version3/                                  # Stage 3: Extended 150-epoch experiments
-└── version4/                                  # Stage 4: Heavy-augmentation ablation runs
+├── configs/
+│   ├── args.yaml                              # Training hyperparameter configuration
+│   ├── data.yaml                              # iPhone dataset configuration
+│   ├── data_v1.yaml                           # Secondary camera dataset configuration
+│   └── results.csv                            # Detailed epoch-by-epoch training log
+├── notebooks/
+│   └── Snow_Pole_Detection_Portfolio_Analysis_fixed.ipynb
+└── scripts/
+    ├── prepare_data.py                        # Stage 1 combined dataset builder
+    ├── prepare_iphone.py                      # Stage 2 camera-specific dataset split builder
+    ├── eda.py                                 # Bounding-box geometry & split statistics
+    ├── visualize.py                           # Bounding-box visual inspection utility
+    ├── plot_version2.py                       # Validation mAP curve plotter
+    ├── find_best_snow_pole_version_v2.py      # Cross-experiment metrics aggregator
+    ├── train_*.sh                             # NTNU IDUN Slurm training scripts
+    └── predict_*.py                           # Test-set inference & submission scripts
 ```
 
 ---
@@ -179,24 +181,24 @@ poles_project/
 
 ```bash
 # 1. Build the camera-specific dataset split (on cluster with dataset access)
-python prepare_iphone.py
+scripts/python prepare_iphone.py
 
 # 2. Train the top-performing RT-DETR-L model (1280px, 150 epochs)
-sbatch train_rtdetr_iphone.sh
+scripts/sbatch train_rtdetr_iphone.sh
 
 # 3. Train the lightweight YOLOv8s baseline & secondary-domain models
-sbatch train_yolo_iphone.sh
-sbatch train_rtdetr_v1.sh
-sbatch train_yolo_v1.sh
+scripts/sbatch train_yolo_iphone.sh
+scripts/sbatch train_rtdetr_v1.sh
+scripts/sbatch train_yolo_v1.sh
 
 # 4. Generate test-set predictions and submission archives
-python predict_v2_rtdetr_iphone.py
-python predict_v2_rtdetr_v1.py
-python predict_v2_yolo_iphone.py
-python predict_v2_yolo_v1.py
+scripts/python predict_v2_rtdetr_iphone.py
+scripts/python predict_v2_rtdetr_v1.py
+scripts/python predict_v2_yolo_iphone.py
+scripts/python predict_v2_yolo_v1.py
 
 # 5. Aggregate metrics across all 12 experiments
-python find_best_snow_pole_version_v2.py
+scripts/python find_best_snow_pole_version_v2.py
 ```
 
 ---
